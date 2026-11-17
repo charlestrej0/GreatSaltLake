@@ -144,6 +144,27 @@ the repository is on the `R-Python` branch and does not commit anything; each
 run adds a line to `logs/run_history.log`. Review and commit the refreshed
 files when convenient.
 
+## Sharing on HydroShare
+
+`scripts_py/publish_to_hydroshare.py` shares the master table on
+[HydroShare](https://www.hydroshare.org) together with a column-by-column data
+dictionary (`processed_data/gsl_monthly_master_data_dictionary.csv`), the data
+status file, and a description with sources, caveats, and required
+acknowledgements.
+
+```bash
+.venv/Scripts/python.exe scripts_py/publish_to_hydroshare.py --build-only
+.venv/Scripts/python.exe scripts_py/publish_to_hydroshare.py
+```
+
+The first command only writes the dictionary and description for review. The
+second asks for a HydroShare username and password in the terminal (nothing is
+saved) and uploads to a **private** resource; its ID is stored in
+`processed_data/hydroshare_resource.json` so later runs update the same
+resource. Make it public (or publish it with a DOI, which freezes it) on the
+HydroShare website after review. The script refuses to upload if the master
+table has a column without a dictionary entry.
+
 ## Branches
 
 | Branch | Contents |

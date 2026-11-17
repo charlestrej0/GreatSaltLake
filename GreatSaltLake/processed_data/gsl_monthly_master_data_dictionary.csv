@@ -1,0 +1,92 @@
+Column,Description,Units,Source,Monthly_Aggregation
+Date,"Month (month-end date, YYYY-MM-DD)",date,,
+Lake_Elevation_Mean_ft,Mean lake surface elevation,ft above NGVD29,"USGS NWIS gauge 10010000, Great Salt Lake at Saltair Boat Harbor (south arm)",monthly mean
+Lake_Elevation_Month_End_ft,Last lake surface elevation reading in the month,ft above NGVD29,"USGS NWIS gauge 10010000, Great Salt Lake at Saltair Boat Harbor (south arm)",last value in month
+Lake_Elevation_Obs_Count,Number of lake elevation readings in the month,count,"USGS NWIS gauge 10010000, Great Salt Lake at Saltair Boat Harbor (south arm)",count
+Bear (ft^3/s),"Discharge, Bear River near Corinne",ft3/s,"USGS NWIS daily discharge, site 10126000",monthly mean
+Weber (ft^3/s),"Discharge, Weber River near Plain City",ft3/s,"USGS NWIS daily discharge, site 10141000",monthly mean
+N-Fork Weber (ft^3/s),"Discharge, North Fork Weber River near Hooper",ft3/s,"USGS NWIS daily discharge, site 10141200",monthly mean
+S-Fork Weber (ft^3/s),"Discharge, South Fork Weber River near Hooper",ft3/s,"USGS NWIS daily discharge, site 10141100",monthly mean
+Howard Slough (ft^3/s),"Discharge, Howard Slough at Howard Slough WMA near Hooper",ft3/s,"USGS NWIS daily discharge, site 10141410",monthly mean
+Kays Creek (ft^3/s),"Discharge, Kays Creek near Layton",ft3/s,"USGS NWIS daily discharge, site 10141450",monthly mean
+Farmington CR Abv Div (ft^3/s),"Discharge, Farmington Creek above diversion near Farmington",ft3/s,"USGS NWIS daily discharge, site 10142000",monthly mean
+Salt Lake City Sewage Canal (ft^3/s),"Discharge, Salt Lake City Sewage Canal near Farmington",ft3/s,"USGS NWIS daily discharge, site 10172625",monthly mean
+Jordan (ft^3/s),"Discharge, Jordan River at Cudahy Lane near Salt Lake City",ft3/s,"USGS NWIS daily discharge, site 10172600",monthly mean
+Goggin Drain (ft^3/s),"Discharge, Goggin Drain near Magna",ft3/s,"USGS NWIS daily discharge, site 10172630",monthly mean
+Lee Creek (ft^3/s),"Discharge, Lee Creek near Magna",ft3/s,"USGS NWIS daily discharge, site 10172640",monthly mean
+Total_Inflow_Mean_ft3_s,Sum of the 11 gauged inflows,ft3/s,USGS NWIS daily discharge,monthly mean
+Total_Inflow_MAF,Total gauged inflow volume for the month,million acre-ft,USGS NWIS daily discharge,derived
+Streamflow_Days_Reporting,Days in the month with a total inflow value,days,USGS NWIS daily discharge,count
+NOAA_USC00420061_Monthly_Precip_in,"Precipitation, station USC00420061 at Alpine (40.464, -111.771, 5,100 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00420072_Monthly_Precip_in,"Precipitation, station USC00420072 at Alta (40.591, -111.637, 8,710 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00420737_Monthly_Precip_in,"Precipitation, station USC00420737 at Blacksmith Fork (41.633, -111.683, 5,149 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00420924_Monthly_Precip_in,"Precipitation, station USC00420924 at Brigham City (41.483, -112.033, 4,344 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00421731_Monthly_Precip_in,"Precipitation, station USC00421731 at Corinne (41.548, -112.111, 4,230 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00421750_Monthly_Precip_in,"Precipitation, station USC00421750 at Cottonwood Nursery (40.650, -111.633, 7,400 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00421850_Monthly_Precip_in,"Precipitation, station USC00421850 at Croyden (41.683, -111.517, 5,245 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00422721_Monthly_Precip_in,"Precipitation, station USC00422721 at Farmington (40.983, -111.900, 4,272 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00423122_Monthly_Precip_in,"Precipitation, station USC00423122 at Garland 1 Ne (41.756, -112.152, 4,340 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00423348_Monthly_Precip_in,"Precipitation, station USC00423348 at Grantsville 2W (40.602, -112.507, 4,550 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00423809_Monthly_Precip_in,"Precipitation, station USC00423809 at Heber (40.492, -111.426, 5,590 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00423842_Monthly_Precip_in,"Precipitation, station USC00423842 at Henefer (41.017, -111.500, 5,300 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00424123_Monthly_Precip_in,"Precipitation, station USC00424123 at Huntsville (41.267, -111.783, 5,100 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00424225_Monthly_Precip_in,"Precipitation, station USC00424225 at International (40.550, -112.233, 5,400 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00424233_Monthly_Precip_in,"Precipitation, station USC00424233 at Iosepa South Rch (40.500, -112.750, 4,354 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00424575_Monthly_Precip_in,"Precipitation, station USC00424575 at Kelton (41.750, -113.117, 4,225 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00425186_Monthly_Precip_in,"Precipitation, station USC00425186 at Logan Utah St Univ (41.746, -111.803, 4,790 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00425488_Monthly_Precip_in,"Precipitation, station USC00425488 at Marysvale Crystal Mine (40.350, -112.300, 9,000 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00425705_Monthly_Precip_in,"Precipitation, station USC00425705 at Millville (41.683, -111.850, 4,600 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00425826_Monthly_Precip_in,"Precipitation, station USC00425826 at Morgan (41.037, -111.671, 5,075 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00426400_Monthly_Precip_in,"Precipitation, station USC00426400 at Ogden 2 (41.200, -111.950, 4,462 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00426404_Monthly_Precip_in,"Precipitation, station USC00426404 at Ogden Pioneer Ph (41.244, -111.947, 4,350 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00426648_Monthly_Precip_in,"Precipitation, station USC00426648 at Park City G.C. (40.660, -111.516, 6,890 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00427050_Monthly_Precip_in,"Precipitation, station USC00427050 at Promontory (1) (41.617, -112.567, 4,907 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00427576_Monthly_Precip_in,"Precipitation, station USC00427576 at Saltair (40.783, -112.167, 4,213 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00428771_Monthly_Precip_in,"Precipitation, station USC00428771 at Tooele (40.535, -112.322, 4,944 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USC00428973_Monthly_Precip_in,"Precipitation, station USC00428973 at Utah Lake Lehi (40.360, -111.897, 4,505 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_USW00024120_Monthly_Precip_in,"Precipitation, station USW00024120 at Coalville (40.914, -111.398, 5,550 ft)",in,NOAA GHCN-Daily,monthly sum
+NOAA_Station_Mean_Precip_in,Average of station monthly precipitation totals (includes mountain stations; not direct-on-lake precipitation),in,NOAA GHCN-Daily,mean across stations of monthly sums
+NOAA_Stations_Reporting,Number of precipitation stations with data in the month,count,NOAA GHCN-Daily,count
+NOAA_Station_Mean_Temperature_F,"Air temperature, average across stations",deg F,"NOAA GHCNh hourly, averaged to daily (UTC) at up to 9 stations",monthly mean
+NOAA_Weather_Stations_Reporting,Average number of weather stations reporting temperature per day,count,"NOAA GHCNh hourly, averaged to daily (UTC) at up to 9 stations",monthly mean
+NOAA_Station_Mean_Humidity_percent,"Relative humidity, average across stations",%,"NOAA GHCNh hourly, averaged to daily (UTC) at up to 9 stations",monthly mean
+NOAA_Station_Mean_Pressure_inHg,"Station-level air pressure, average across stations (varies with station elevation)",inHg,"NOAA GHCNh hourly, averaged to daily (UTC) at up to 9 stations",monthly mean
+NOAA_Station_Mean_Wind_mph,"Wind speed, average across stations",mph,"NOAA GHCNh hourly, averaged to daily (UTC) at up to 9 stations",monthly mean
+NOAA_Station_Mean_DewPoint_F,"Dew point temperature, average across stations",deg F,"NOAA GHCNh hourly, averaged to daily (UTC) at up to 9 stations",monthly mean
+ERA5_Temperature_F,2 m air temperature,deg F,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Dew_Point_F,2 m dew point temperature,deg F,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Skin_Temperature_F,Surface (skin) temperature,deg F,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Surface_Pressure_inHg,Surface air pressure,inHg,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Saturation_Vapor_Pressure_inHg,Saturation vapor pressure at mean air temperature (FAO-56),inHg,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",derived
+ERA5_Actual_Vapor_Pressure_inHg,Actual vapor pressure from mean dew point (FAO-56),inHg,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",derived
+ERA5_Vapor_Pressure_Deficit_inHg,Vapor pressure deficit (saturation minus actual),inHg,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",derived
+ERA5_Relative_Humidity_percent,Relative humidity from mean temperature and dew point,%,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",derived
+ERA5_Wind_U_mph,10 m eastward wind component,mph,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Wind_V_mph,10 m northward wind component,mph,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Wind_Vector_Speed_mph,Speed of the mean wind vector; biased low compared with average wind speed,mph,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",derived
+ERA5_Shortwave_Down_BTU_ft2_hr,Incoming solar (shortwave) radiation,BTU/ft2/hr,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Longwave_Down_BTU_ft2_hr,Incoming thermal (longwave) radiation,BTU/ft2/hr,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Net_Shortwave_BTU_ft2_hr,"Net solar radiation (incoming minus reflected), land-surface albedo",BTU/ft2/hr,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Net_Longwave_BTU_ft2_hr,Net thermal radiation (negative = surface losing heat),BTU/ft2/hr,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Net_Radiation_BTU_ft2_hr,Net radiation (net shortwave + net longwave),BTU/ft2/hr,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly mean
+ERA5_Precipitation_in,Total precipitation,in,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly total
+ERA5_Evaporation_in,Total evaporation from the ERA5-Land land/freshwater-lake model (positive = evaporation),in,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly total
+ERA5_Potential_Evaporation_in,Potential evaporation (known to run high in ERA5-Land),in,"ERA5-Land monthly means (Copernicus C3S), averaged over lake-level grid cells",monthly total
+GRIDMET_Tmax_F,Daily maximum air temperature,deg F,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly mean
+GRIDMET_Tmin_F,Daily minimum air temperature,deg F,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly mean
+GRIDMET_Tmean_F,Mean of daily max and min temperature,deg F,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly mean
+GRIDMET_RHmax_percent,Daily maximum relative humidity,%,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly mean
+GRIDMET_RHmin_percent,Daily minimum relative humidity,%,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly mean
+GRIDMET_Specific_Humidity_kg_kg,"Specific humidity (mass ratio, same value in lb/lb)",kg/kg,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly mean
+GRIDMET_VPD_inHg,Vapor pressure deficit,inHg,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly mean
+GRIDMET_Shortwave_Down_BTU_ft2_hr,Incoming solar (shortwave) radiation,BTU/ft2/hr,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly mean
+GRIDMET_Wind_Speed_mph,10 m wind speed,mph,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly mean
+GRIDMET_Precipitation_in,Precipitation,in,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly sum (blank if under 90% of days have data)
+GRIDMET_Reference_ET_Grass_in,"ASCE reference evapotranspiration, grass",in,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly sum (blank if under 90% of days have data)
+GRIDMET_Reference_ET_Alfalfa_in,"ASCE reference evapotranspiration, alfalfa",in,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",monthly sum (blank if under 90% of days have data)
+GRIDMET_Days_Reporting,Days in the month with gridMET data,days,"gridMET daily (Abatzoglou, 2013), averaged over lake-level 4 km cells",count
+Delta_Lake_Elevation_ft,Change in month-end elevation from the previous month,ft,"USGS NWIS gauge 10010000, Great Salt Lake at Saltair Boat Harbor (south arm)",derived
+Lake_Area_Mean_acres,Lake surface area at the mean elevation,acres,"Lake elevation converted with USGS elevation-area-volume table (Root, 2023), total lake, NGVD29",derived
+Lake_Volume_Mean_acre_ft,Lake volume at the mean elevation,acre-ft,"Lake elevation converted with USGS elevation-area-volume table (Root, 2023), total lake, NGVD29",derived
+Lake_Volume_Month_End_acre_ft,Lake volume at the month-end elevation,acre-ft,"Lake elevation converted with USGS elevation-area-volume table (Root, 2023), total lake, NGVD29",derived
+Delta_Lake_Volume_acre_ft,Change in month-end volume from the previous month (dV/dt term),acre-ft per month,"Lake elevation converted with USGS elevation-area-volume table (Root, 2023), total lake, NGVD29",derived
