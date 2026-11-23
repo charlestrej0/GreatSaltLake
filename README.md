@@ -22,7 +22,7 @@ dV/dt = Q_in(t) + A(h) * [P(t) - E(t)] + Q_other(t)
 | `V` | Lake volume (acre-ft) | Lake elevation converted with USGS area–volume tables |
 | `h` | Lake surface elevation (ft) | USGS gauge 10010000, Saltair |
 | `A(h)` | Lake surface area at elevation `h` (acres) | USGS elevation–area–volume tables |
-| `Q_in` | River and canal inflow | 11 USGS streamflow gauges |
+| `Q_in` | River and canal inflow | Core inflow: Bear + Weber + Jordan/Surplus Canal (USGS gauges) |
 | `P` | Precipitation falling directly on the lake | gridMET, ERA5-Land, NOAA stations |
 | `E` | Evaporation from the lake surface | Estimated from radiation, wind, humidity, temperature (gridMET, ERA5-Land, NOAA) |
 | `Q_other` | Unmeasured terms: groundwater, ungauged inflow, withdrawals | Estimated as the water-balance residual |
@@ -66,7 +66,7 @@ re-runs fast and are rebuilt automatically if deleted.
 | Source | Script | Output (`raw_data/`) | Period | What it provides |
 |---|---|---|---|---|
 | USGS lake elevation, gauge 10010000 (Saltair Boat Harbor) | `download_usgs_lake_elv.py` | `usgs_lake_elevation.csv` | 1847–present | Daily lake surface elevation, ft above NGVD29. Measures the **south arm**. |
-| USGS streamflow, 11 gauges | `download_streamflow.py` | `usgs_streamflow.csv` | 1907–present | Daily discharge (ft³/s) for the Bear, Weber (main, N. Fork, S. Fork), Jordan, Howard Slough, Kays Creek, Farmington Creek, SLC Sewage Canal, Goggin Drain, and Lee Creek, plus total inflow |
+| USGS streamflow, 12 gauges | `download_streamflow.py` | `usgs_streamflow.csv` | 1907–present | Daily discharge (ft³/s) for the Bear, Weber (main, N. Fork, S. Fork), Jordan (Cudahy Lane, and Jordan River + Surplus Canal combined), Howard Slough, Kays Creek, Farmington Creek, SLC Sewage Canal, Goggin Drain, and Lee Creek, plus total inflow |
 | NOAA GHCN-Daily precipitation | `download_noaa_precipitation.py` | `noaa_historical_daily_precipitation_wide.csv` | 1893–present | Daily precipitation (mm) at 28 long-record stations near the lake (records starting by 1910). Also writes the station list used by the weather script. |
 | NOAA GHCNh hourly weather | `download_noaa_weather_hourly.py` | `noaa_historical_daily_weather.csv` | 1948–present | Daily means of temperature, humidity, station pressure, wind speed, and dew point at 9 stations (mostly airports, incl. Salt Lake City and Ogden) |
 | ERA5-Land monthly means (Copernicus) | `download_era5_land_monthly.py` | `era5_land_monthly_weather.csv` | 1950–last full year | Air and skin temperature, dew point, pressure, wind, **solar and longwave radiation (incoming and net)**, precipitation, evaporation, and potential evaporation, averaged over lake-level grid cells. Needs a free CDS API key. |
@@ -87,6 +87,12 @@ Notes on the sources:
   comparison, not a measurement of hypersaline-lake evaporation.
 - **Single-gauge volume.** Total-lake area and volume are computed from the
   south-arm gauge, so they are approximate when the arms' levels differ.
+- **Inflow for modeling.** Use `Core_Inflow_acre_ft`: the Bear (10126000),
+  Weber (10141000), and Jordan River + Surplus Canal combined (10170490), the
+  same three rivers every month. `Total_Inflow` sums whichever gauges report,
+  and that set changes (the Jordan at Cudahy Lane has no data 1969–2023; three
+  small gauges start in 2024–25), so it jumps when gauges come and go. The core
+  series is blank during the Bear River gauge gap (Oct 1957 – Sep 1963).
 
 ## The monthly master table
 
@@ -96,7 +102,7 @@ Notes on the sources:
 | Group | Example columns |
 |---|---|
 | Lake | `Lake_Elevation_Mean_ft`, `Lake_Area_Mean_acres`, `Lake_Volume_Mean_acre_ft`, `Delta_Lake_Volume_acre_ft` (the dV/dt term) |
-| Inflow | One column per gauge (ft³/s), `Total_Inflow_Mean_ft3_s`, `Total_Inflow_MAF` |
+| Inflow | `Core_Inflow_acre_ft` and `Core_Inflow_Mean_ft3_s` (use for modeling), one column per gauge (ft³/s), `Total_Inflow_Mean_ft3_s`, `Total_Inflow_MAF` |
 | Precipitation | `GRIDMET_Precipitation_in`, `ERA5_Precipitation_in`, `NOAA_Station_Mean_Precip_in`, per-station NOAA columns |
 | Evaporation drivers | Temperature (°F), humidity (%), vapor pressure deficit (inHg), wind (mph), radiation (BTU/ft²/hr), reference ET and potential evaporation (in) |
 | Data coverage | `NOAA_Stations_Reporting`, `NOAA_Weather_Stations_Reporting`, `GRIDMET_Days_Reporting`, `Streamflow_Days_Reporting` |

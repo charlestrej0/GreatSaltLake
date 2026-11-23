@@ -14,9 +14,13 @@ Salt Lake City Sewage Canal (ft^3/s),"Discharge, Salt Lake City Sewage Canal nea
 Jordan (ft^3/s),"Discharge, Jordan River at Cudahy Lane near Salt Lake City",ft3/s,"USGS NWIS daily discharge, site 10172600",monthly mean
 Goggin Drain (ft^3/s),"Discharge, Goggin Drain near Magna",ft3/s,"USGS NWIS daily discharge, site 10172630",monthly mean
 Lee Creek (ft^3/s),"Discharge, Lee Creek near Magna",ft3/s,"USGS NWIS daily discharge, site 10172640",monthly mean
-Total_Inflow_Mean_ft3_s,Sum of the 11 gauged inflows,ft3/s,USGS NWIS daily discharge,monthly mean
-Total_Inflow_MAF,Total gauged inflow volume for the month,million acre-ft,USGS NWIS daily discharge,derived
+Jordan + Surplus Canal (ft^3/s),"Discharge, Jordan River and Surplus Canal combined at Salt Lake City (part of Core_Inflow; not in Total_Inflow, to avoid counting Jordan water twice)",ft3/s,"USGS NWIS daily discharge, site 10170490",monthly mean
+Total_Inflow_Mean_ft3_s,"Sum of whichever of the 11 inflow gauges report; the set of gauges changes over time (Jordan at Cudahy Lane missing 1969-2023, three gauges start 2024-25), so use Core_Inflow for modeling",ft3/s,USGS NWIS daily discharge,monthly mean
+Total_Inflow_MAF,Monthly volume of Total_Inflow_Mean_ft3_s (same changing gauge set),million acre-ft,USGS NWIS daily discharge,derived
 Streamflow_Days_Reporting,Days in the month with a total inflow value,days,USGS NWIS daily discharge,count
+Core_Inflow_Mean_ft3_s,"Consistent inflow from the three major rivers: Bear (10126000) + Weber (10141000) + Jordan River and Surplus Canal combined (10170490), on days all three report; blank if under 90% of days complete",ft3/s,USGS NWIS daily discharge,monthly mean
+Core_Inflow_Days_Complete,Days in the month when all three core gauges report,days,USGS NWIS daily discharge,count
+Core_Inflow_acre_ft,Monthly volume of Core_Inflow_Mean_ft3_s (the Q_in term),acre-ft per month,USGS NWIS daily discharge,derived
 NOAA_USC00420061_Monthly_Precip_in,"Precipitation, station USC00420061 at Alpine (40.464, -111.771, 5,100 ft)",in,NOAA GHCN-Daily,monthly sum
 NOAA_USC00420072_Monthly_Precip_in,"Precipitation, station USC00420072 at Alta (40.591, -111.637, 8,710 ft)",in,NOAA GHCN-Daily,monthly sum
 NOAA_USC00420737_Monthly_Precip_in,"Precipitation, station USC00420737 at Blacksmith Fork (41.633, -111.683, 5,149 ft)",in,NOAA GHCN-Daily,monthly sum

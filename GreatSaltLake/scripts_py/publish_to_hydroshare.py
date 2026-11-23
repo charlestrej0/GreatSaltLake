@@ -86,9 +86,12 @@ COLUMNS = {
     "Lake_Volume_Month_End_acre_ft": ("Lake volume at the month-end elevation", "acre-ft", HYPSOMETRY, STATIC),
     "Delta_Lake_Volume_acre_ft": ("Change in month-end volume from the previous month (dV/dt term)", "acre-ft per month", HYPSOMETRY, STATIC),
 
-    "Total_Inflow_Mean_ft3_s": ("Sum of the 11 gauged inflows", "ft3/s", STREAMFLOW, MEAN),
-    "Total_Inflow_MAF": ("Total gauged inflow volume for the month", "million acre-ft", STREAMFLOW, STATIC),
+    "Total_Inflow_Mean_ft3_s": ("Sum of whichever of the 11 inflow gauges report; the set of gauges changes over time (Jordan at Cudahy Lane missing 1969-2023, three gauges start 2024-25), so use Core_Inflow for modeling", "ft3/s", STREAMFLOW, MEAN),
+    "Total_Inflow_MAF": ("Monthly volume of Total_Inflow_Mean_ft3_s (same changing gauge set)", "million acre-ft", STREAMFLOW, STATIC),
     "Streamflow_Days_Reporting": ("Days in the month with a total inflow value", "days", STREAMFLOW, COUNT),
+    "Core_Inflow_Mean_ft3_s": ("Consistent inflow from the three major rivers: Bear (10126000) + Weber (10141000) + Jordan River and Surplus Canal combined (10170490), on days all three report; blank if under 90% of days complete", "ft3/s", STREAMFLOW, MEAN),
+    "Core_Inflow_acre_ft": ("Monthly volume of Core_Inflow_Mean_ft3_s (the Q_in term)", "acre-ft per month", STREAMFLOW, STATIC),
+    "Core_Inflow_Days_Complete": ("Days in the month when all three core gauges report", "days", STREAMFLOW, COUNT),
 
     "NOAA_Station_Mean_Precip_in": ("Average of station monthly precipitation totals (includes mountain stations; not direct-on-lake precipitation)", "in", NOAA_DAILY, "mean across stations of monthly sums"),
     "NOAA_Stations_Reporting": ("Number of precipitation stations with data in the month", "count", NOAA_DAILY, COUNT),
@@ -147,6 +150,7 @@ GAUGES = {
     "Jordan (ft^3/s)": ("10172600", "Jordan River at Cudahy Lane near Salt Lake City"),
     "Goggin Drain (ft^3/s)": ("10172630", "Goggin Drain near Magna"),
     "Lee Creek (ft^3/s)": ("10172640", "Lee Creek near Magna"),
+    "Jordan + Surplus Canal (ft^3/s)": ("10170490", "Jordan River and Surplus Canal combined at Salt Lake City (part of Core_Inflow; not in Total_Inflow, to avoid counting Jordan water twice)"),
 }
 
 
@@ -258,7 +262,7 @@ The dataset supports the lake water balance
 
     dV/dt = Q_in + A(h) * (P - E) + Q_other
 
-with `Delta_Lake_Volume_acre_ft` (dV/dt), gauged inflow (`Total_Inflow_MAF`),
+with `Delta_Lake_Volume_acre_ft` (dV/dt), gauged inflow (`Core_Inflow_acre_ft`),
 lake area (`Lake_Area_Mean_acres`), direct precipitation (`GRIDMET_Precipitation_in`
 or `ERA5_Precipitation_in`), and evaporation drivers. `Q_other` (groundwater,
 ungauged inflow, withdrawals) is not measured.
@@ -275,7 +279,10 @@ ungauged inflow, withdrawals) is not measured.
   they are not measurements of hypersaline-lake evaporation.
 - Monthly sums are left blank when fewer than 90% of days have data, so the
   current partial month is blank for gridMET amounts.
-- Gauged inflow covers 11 gauges; not all inflow to the lake is gauged.
+- For inflow use `Core_Inflow_acre_ft` (Bear + Weber + Jordan/Surplus Canal, the same
+  three rivers every month). `Total_Inflow` sums whichever gauges report, so it jumps
+  when gauges start or stop. Not all inflow to the lake is gauged, and the core series
+  is blank during the Bear River gauge gap (Oct 1957 - Sep 1963).
 
 ## Sources and acknowledgements
 

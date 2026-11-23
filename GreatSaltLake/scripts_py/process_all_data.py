@@ -203,6 +203,68 @@ streamflow_monthly = streamflow_monthly.merge(
 
 
 # ============================================================
+# 8b. Consistent core inflow (same three rivers every month)
+# ============================================================
+#
+# "Total Inflow" sums whichever gauges report, and that set changes over
+# time (the Jordan at Cudahy Lane is missing 1969-2023; three small gauges
+# start in 2024-25), so it jumps when gauges come and go. For modeling, use
+# the core series instead: the three major rivers, each with a long record,
+# counted only on days when all three report.
+#
+#   Bear River near Corinne              10126000
+#   Weber River near Plain City          10141000
+#   Jordan River + Surplus Canal at SLC  10170490
+#
+# Months with fewer than MIN_DAYS_FRACTION complete days are left blank
+# (for example the Bear River gap, Oct 1957 - Sep 1963).
+
+CORE_GAUGES = [
+    "Bear (ft^3/s)",
+    "Weber (ft^3/s)",
+    "Jordan + Surplus Canal (ft^3/s)",
+]
+
+if all(gauge in streamflow.columns for gauge in CORE_GAUGES):
+
+    print("Building core inflow (Bear + Weber + Jordan/Surplus Canal)...")
+
+    core_daily = streamflow[CORE_GAUGES].dropna().sum(axis=1)
+
+    core_monthly = pd.DataFrame({
+        "Core_Inflow_Mean_ft3_s": core_daily.resample("ME").mean(),
+        "Core_Inflow_Days_Complete": core_daily.resample("ME").count(),
+    })
+
+    core_days_in_month = pd.Series(
+        core_monthly.index.days_in_month, index=core_monthly.index
+    )
+    complete = (
+        core_monthly["Core_Inflow_Days_Complete"] / core_days_in_month
+        >= MIN_DAYS_FRACTION
+    )
+    core_monthly["Core_Inflow_Mean_ft3_s"] = (
+        core_monthly["Core_Inflow_Mean_ft3_s"].where(complete)
+    )
+
+    # Monthly volume in acre-ft, the same units as lake volume.
+    core_monthly["Core_Inflow_acre_ft"] = (
+        core_monthly["Core_Inflow_Mean_ft3_s"]
+        * core_days_in_month * seconds_per_day
+        / 43560
+    )
+
+    streamflow_monthly = streamflow_monthly.merge(
+        core_monthly.reset_index(),
+        on="Date",
+        how="left"
+    )
+
+else:
+    print("Skipping core inflow (Jordan + Surplus Canal gauge not downloaded yet).")
+
+
+# ============================================================
 # 9. Aggregate NOAA precipitation
 # ============================================================
 

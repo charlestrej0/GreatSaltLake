@@ -48,7 +48,8 @@ sites = [
     "10172625",    # Salt Lake City Sewage Canal
     "10172600",    # Jordan River
     "10172630",    # Goggin Drain
-    "10172640"     # Lee Creek
+    "10172640",    # Lee Creek
+    "10170490"     # Jordan River + Surplus Canal combined, at Salt Lake City
 ]
 
 river_names = [
@@ -62,7 +63,16 @@ river_names = [
     "Salt Lake City Sewage Canal (ft^3/s)",
     "Jordan (ft^3/s)",
     "Goggin Drain (ft^3/s)",
-    "Lee Creek (ft^3/s)"
+    "Lee Creek (ft^3/s)",
+    "Jordan + Surplus Canal (ft^3/s)"
+]
+
+# The combined Jordan + Surplus Canal gauge (1942-present) measures the same
+# Jordan water as the Cudahy Lane gauge further downstream, so it is left out
+# of "Total Inflow" to avoid counting that water twice. It is used for the
+# consistent core inflow series built in process_all_data.py.
+total_inflow_columns = [
+    name for name in river_names if name != "Jordan + Surplus Canal (ft^3/s)"
 ]
 
 parameter = "00060"        # Discharge (cfs)
@@ -152,12 +162,12 @@ master = master.sort_values("Date")
 # Add total inflow and reporting count
 #-------------------------------------
 
-master["Total Inflow (ft^3/s)"] = master[river_names].sum(
+master["Total Inflow (ft^3/s)"] = master[total_inflow_columns].sum(
     axis=1,
     skipna=True
 )
 
-master["Number of Gauges Reporting"] = master[river_names].notna().sum(
+master["Number of Gauges Reporting"] = master[total_inflow_columns].notna().sum(
     axis=1
 )
 
