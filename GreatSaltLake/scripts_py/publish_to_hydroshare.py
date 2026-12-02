@@ -210,7 +210,7 @@ KEYWORDS = [
 def coverage_text(status):
     names = {
         "lake_elevation": "Lake elevation (USGS 10010000)",
-        "streamflow": "Streamflow (11 USGS gauges)",
+        "streamflow": "Streamflow (12 USGS gauges)",
         "noaa_precipitation": "NOAA station precipitation",
         "noaa_weather": "NOAA station weather",
         "era5": "ERA5-Land",

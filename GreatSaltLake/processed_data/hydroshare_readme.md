@@ -15,7 +15,7 @@ Monthly dataset for water-balance modeling of Great Salt Lake, Utah, from 1847-1
 | Source | From | Through |
 |---|---|---|
 | Lake elevation (USGS 10010000) | 1847-10 | 2026-11-29 |
-| Streamflow (11 USGS gauges) | 1907-10 | 2026-11-29 |
+| Streamflow (12 USGS gauges) | 1907-10 | 2026-11-29 |
 | NOAA station precipitation | 1893-01 | 2026-11-27 |
 | NOAA station weather | 1948-01 | 2026-11-28 |
 | ERA5-Land | 1950-01 | 2025-12-31 |
