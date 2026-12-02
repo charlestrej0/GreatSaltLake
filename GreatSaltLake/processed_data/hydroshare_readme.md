@@ -10,16 +10,16 @@ Monthly dataset for water-balance modeling of Great Salt Lake, Utah, from 1847-1
 | `gsl_monthly_master_data_dictionary.csv` | Meaning, units, source, and monthly aggregation of every column |
 | `data_status.json` | When each source was last updated and the latest date it covers |
 
-## Coverage at this upload (2026-11-23)
+## Coverage at this upload (2026-12-02)
 
 | Source | From | Through |
 |---|---|---|
-| Lake elevation (USGS 10010000) | 1847-10 | 2026-11-16 |
-| Streamflow (11 USGS gauges) | 1907-10 | 2026-11-22 |
-| NOAA station precipitation | 1893-01 | 2026-11-14 |
-| NOAA station weather | 1948-01 | 2026-11-16 |
+| Lake elevation (USGS 10010000) | 1847-10 | 2026-11-29 |
+| Streamflow (11 USGS gauges) | 1907-10 | 2026-11-29 |
+| NOAA station precipitation | 1893-01 | 2026-11-27 |
+| NOAA station weather | 1948-01 | 2026-11-28 |
 | ERA5-Land | 1950-01 | 2025-12-31 |
-| gridMET | 1979-01 | 2026-11-10 |
+| gridMET | 1979-01 | 2026-11-23 |
 
 ## Water balance
 

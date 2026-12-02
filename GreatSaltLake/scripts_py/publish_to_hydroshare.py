@@ -365,18 +365,35 @@ uploads = {
     "README.md": DESCRIPTION_FILE,
 }
 
-existing = {file.path for file in resource.files()}
-with tempfile.TemporaryDirectory() as staging:
+def remove_existing(resource, name):
+    """
+    Delete an earlier copy of `name` so it can be re-uploaded. HydroShare turns
+    uploaded CSVs into "CSV aggregations", which resource.files() does not list
+    and which must be deleted as an aggregation, not as a plain file.
+    """
+    for aggregation in resource.aggregations():
+        if any(file.path == name for file in aggregation.files()):
+            resource.aggregation_delete(aggregation)
+            return True
+    if resource.file(path=name):
+        resource.file_delete(name)
+        resource.refresh()
+        return True
+    return False
+
+
+# ignore_cleanup_errors: hsclient leaves uploaded files open, which blocks
+# deleting the temporary folder on Windows.
+with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as staging:
     for name, source in uploads.items():
         if not source.exists():
             print(f"  Skipping {name} (not found)")
             continue
         staged = Path(staging) / name
         shutil.copyfile(source, staged)
-        if name in existing:
-            resource.file_delete(name)
+        replaced = remove_existing(resource, name)
         resource.file_upload(str(staged))
-        print(f"  Uploaded {name}")
+        print(f"  {'Replaced' if replaced else 'Uploaded'} {name}")
 
 print(f"\nDone. Resource (private): https://www.hydroshare.org/resource/{resource_id}/")
 print("Review it on HydroShare, then set Sharing Status to Public when ready.")
