@@ -99,6 +99,28 @@ VARIABLES = {
 
 SECONDS_PER_DAY = 86_400
 
+# Known CDS defect: in the monthly-means product, accumulated variables for
+# Sep 2022 - Feb 2024 are only partial-day accumulations (radiation 20-55 %,
+# evaporation 15-55 % of normal; checked against CDS again on 2026-12-01).
+# Those months are rebuilt from the HOURLY ERA5-Land product: the 00 UTC
+# field of day D+1 holds the full accumulation for day D. The two neighbor
+# months are downloaded too and used to check the method against the monthly
+# product.
+HOURLY_DATASET = "reanalysis-era5-land"
+PATCH_FIRST_MONTH = "2022-09"
+PATCH_LAST_MONTH = "2024-02"
+PATCH_CHECK_MONTHS = ["2022-08", "2024-03"]
+ACCUMULATED = {
+    "surface_solar_radiation_downwards": "ssrd",
+    "surface_thermal_radiation_downwards": "strd",
+    "surface_net_solar_radiation": "ssr",
+    "surface_net_thermal_radiation": "str",
+    "total_precipitation": "tp",
+    "total_evaporation": "e",
+    "potential_evaporation": "pev",
+}
+HOURLY_CACHE_FOLDER = CACHE_FOLDER / "hourly_patch"
+
 
 # ------------------------------------------------------------
 # 2. Download helpers (cached, resumable)
@@ -186,6 +208,110 @@ era5 = era5.sel(time=~era5.get_index("time").duplicated())
 missing = [short for short in VARIABLES.values() if short not in era5]
 if missing:
     raise RuntimeError(f"Variables missing from the CDS files: {missing}")
+
+
+# ------------------------------------------------------------
+# 3b. Patch the defective months from the hourly product
+# ------------------------------------------------------------
+
+def download_hourly_month(client, month):
+    """00 UTC fields for every day of `month` plus the 1st of the next month."""
+    HOURLY_CACHE_FOLDER.mkdir(parents=True, exist_ok=True)
+    target = HOURLY_CACHE_FOLDER / f"era5_land_hourly_00utc_{month}.nc"
+    if target.exists():
+        return target
+    start = pd.Period(month, "M").to_timestamp()
+    days = pd.date_range(start, start + pd.offsets.MonthBegin(1), freq="D")
+    datasets = []
+    # One request per calendar month touched (the extra day is in the next month).
+    for (year, mon), group in pd.Series(days).groupby([days.year, days.month]):
+        part = HOURLY_CACHE_FOLDER / f"{target.stem}_{year}{mon:02d}.part"
+        print(f"  Requesting hourly {year}-{mon:02d} days {group.dt.day.min()}-{group.dt.day.max()}...")
+        client.retrieve(HOURLY_DATASET, {
+            "variable": list(ACCUMULATED),
+            "year": str(year),
+            "month": f"{mon:02d}",
+            "day": [f"{d:02d}" for d in group.dt.day],
+            "time": ["00:00"],
+            "area": AREA,
+            "data_format": "netcdf",
+            "download_format": "unarchived",
+        }).download(str(part))
+        files = []
+        if zipfile.is_zipfile(part):
+            unzip = part.with_suffix(".unzip")
+            unzip.mkdir(exist_ok=True)
+            with zipfile.ZipFile(part) as archive:
+                for member in archive.namelist():
+                    if member.lower().endswith(".nc"):
+                        out = unzip / Path(member).name
+                        out.write_bytes(archive.read(member))
+                        files.append(out)
+        else:
+            files.append(part)
+        for path in files:
+            with xr.open_dataset(path) as ds:
+                ds = ds.load()
+            if "valid_time" in ds.dims:
+                ds = ds.rename({"valid_time": "time"})
+            datasets.append(ds.drop_vars([c for c in ds.coords if c not in ds.dims]))
+    merged = xr.merge(datasets, compat="override", join="outer").sortby("time")
+    merged.to_netcdf(target)
+    for leftover in HOURLY_CACHE_FOLDER.glob(f"{target.stem}_*"):
+        if leftover.is_dir():
+            shutil.rmtree(leftover)
+        else:
+            leftover.unlink()
+    return target
+
+
+def monthly_from_hourly(path):
+    """Mean daily accumulation for the month, same units as the monthly product."""
+    with xr.open_dataset(path) as ds:
+        ds = ds.load()
+    # The 00 UTC value on day D+1 is the accumulation for day D.
+    ds = ds.assign_coords(time=ds["time"] - np.timedelta64(1, "D"))
+    month = pd.Timestamp(ds["time"].values[-1]).to_period("M")
+    ds = ds.sel(time=ds["time"].dt.month == month.month)
+    expected = month.days_in_month
+    if ds.sizes["time"] != expected:
+        raise RuntimeError(f"{path.name}: {ds.sizes['time']} days, expected {expected}")
+    return ds.mean("time").expand_dims(time=[month.to_timestamp()])
+
+
+patch_months = [str(p) for p in pd.period_range(PATCH_FIRST_MONTH, PATCH_LAST_MONTH, freq="M")]
+patch_months = [m for m in patch_months if pd.Period(m, "M").year <= END_YEAR]
+if patch_months:
+    print(f"\nRebuilding accumulated variables for {patch_months[0]} to {patch_months[-1]} "
+          "from hourly ERA5-Land")
+    hourly = xr.concat(
+        [monthly_from_hourly(download_hourly_month(client, m))
+         for m in PATCH_CHECK_MONTHS + patch_months],
+        dim="time",
+    )
+    hourly = hourly.reindex(latitude=era5["latitude"], longitude=era5["longitude"],
+                            method="nearest", tolerance=0.01)
+
+    # Check the method on the neighbor months, where the monthly product is good.
+    print("  Check months (hourly-derived / monthly product, lake-box mean):")
+    for m in PATCH_CHECK_MONTHS:
+        t = pd.Period(m, "M").to_timestamp()
+        ratios = []
+        for short in ACCUMULATED.values():
+            a = float(hourly[short].sel(time=t).mean())
+            b = float(era5[short].sel(time=t).mean())
+            ratios.append(f"{short} {a / b:.3f}" if b else f"{short} n/a")
+        print(f"    {m}: " + ", ".join(ratios))
+        for short in ("ssrd", "strd"):
+            a = float(hourly[short].sel(time=t).mean())
+            b = float(era5[short].sel(time=t).mean())
+            if abs(a / b - 1) > 0.03:
+                raise RuntimeError(f"Hourly patch check failed for {short} in {m}: ratio {a / b:.3f}")
+
+    for m in patch_months:
+        t = pd.Period(m, "M").to_timestamp()
+        for short in ACCUMULATED.values():
+            era5[short].loc[dict(time=t)] = hourly[short].sel(time=t).values
 
 
 # ------------------------------------------------------------

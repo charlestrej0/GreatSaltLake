@@ -83,6 +83,11 @@ Notes on the sources:
   through streamflow, so using it would count that water twice.
 - **Wind.** ERA5-Land wind speed is computed from averaged wind components and
   runs low (labeled `Wind_Vector_Speed`). Prefer gridMET or NOAA station wind.
+- **ERA5-Land Sep 2022 – Feb 2024.** In the CDS monthly-means product,
+  radiation, precipitation and evaporation for these months are partial-day
+  accumulations (about 20–55% of the true values). The download script rebuilds
+  them from the hourly ERA5-Land product and checks the method against the
+  neighboring months.
 - **ERA5-Land evaporation** comes from a freshwater lake/land model and is a
   comparison, not a measurement of hypersaline-lake evaporation.
 - **Single-gauge volume.** Total-lake area and volume are computed from the

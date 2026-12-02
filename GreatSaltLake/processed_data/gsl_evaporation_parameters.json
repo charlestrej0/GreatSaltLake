@@ -1,0 +1,52 @@
+{
+  "model": "E = k * Penman(weather, a_w(V), G(V/A)); dV = a*Q_core + A*(P - E) + b*A",
+  "constants": {
+    "salt_mass_tonnes": 1600000000.0,
+    "saturation_g_L": 330.0,
+    "albedo_water": 0.08,
+    "elevation_m": 1280.0,
+    "latitude_deg": 41.1
+  },
+  "fits": {
+    "GRIDMET_Fresh": {
+      "a_inflow_scale": 1.4457583004562096,
+      "k_evaporation_scale": 0.8635064904071017,
+      "b_other_in_per_month": 0.44312378790703844,
+      "months_used": 573,
+      "period": "1979-02 to 2026-10",
+      "r2_monthly_dV": 0.8508690347896304,
+      "r2_water_year_dV": 0.9164017632031876,
+      "water_years_used": 47
+    },
+    "GRIDMET_Saline": {
+      "a_inflow_scale": 1.4461897635368395,
+      "k_evaporation_scale": 0.8733524778770236,
+      "b_other_in_per_month": 0.3439522452389212,
+      "months_used": 573,
+      "period": "1979-02 to 2026-10",
+      "r2_monthly_dV": 0.8513365889491362,
+      "r2_water_year_dV": 0.920900800525799,
+      "water_years_used": 47
+    },
+    "ERA5_Fresh": {
+      "a_inflow_scale": 1.37317008675085,
+      "k_evaporation_scale": 0.783375328874296,
+      "b_other_in_per_month": -0.3943045569662632,
+      "months_used": 838,
+      "period": "1950-02 to 2025-11",
+      "r2_monthly_dV": 0.7926761278307646,
+      "r2_water_year_dV": 0.911879848806846,
+      "water_years_used": 69
+    },
+    "ERA5_Saline": {
+      "a_inflow_scale": 1.3720382244356841,
+      "k_evaporation_scale": 0.7935264993475142,
+      "b_other_in_per_month": -0.4930448685119364,
+      "months_used": 838,
+      "period": "1950-02 to 2025-11",
+      "r2_monthly_dV": 0.7927003136468868,
+      "r2_water_year_dV": 0.9187939253452274,
+      "water_years_used": 69
+    }
+  }
+}
